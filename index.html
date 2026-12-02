@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f4ed">
+  <title>Project Revive | CPR Co-Pilot</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <div class="preview-toolbar">
+    <label for="preview-size">Screen size</label>
+    <select id="preview-size">
+      <option value="responsive">Fit available screen</option>
+      <option value="18-9">Mobile 18:9 (360 × 720)</option>
+      <option value="16-9">Mobile 16:9 (360 × 640)</option>
+      <option value="20-9">Mobile 20:9 (360 × 800)</option>
+    </select>
+    <span>Preview only</span>
+  </div>
+  <div class="preview-frame" id="preview-frame" data-size="responsive" tabindex="0" aria-label="App preview; scroll to see more">
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="#" aria-label="Project Revive home">
+        <span class="brand-mark" aria-hidden="true">✳</span>
+        <span><strong>revive<span class="brand-dot">.</span></strong><small>PROJECT REVIVE</small></span>
+      </a>
+      <div class="sidebar-label">YOUR EMERGENCY TOOLKIT</div>
+      <button class="nav-active" id="quick-launch"><span class="nav-cross">✚</span> Start emergency <span class="nav-arrow">↗</span></button>
+      <div class="sidebar-note">
+        <span class="note-icon">✳</span>
+        <p>Small actions.<br><strong>Life-changing impact.</strong></p>
+      </div>
+      <div class="sidebar-footer"><span class="status-dot"></span> AVAILABLE OFFLINE</div>
+    </aside>
+
+    <main>
+      <header class="topbar">
+        <div class="breadcrumb">PROJECT REVIVE <span>/</span> <strong>CPR CO-PILOT</strong></div>
+        <div class="topbar-right"><span class="desktop-only">MADE FOR MOMENTS THAT MATTER</span><span class="top-icon">✳</span></div>
+      </header>
+
+      <div class="content">
+        <section class="intro">
+          <div>
+            <div class="eyebrow"><span class="status-dot"></span> HERE WITH YOU, STEP BY STEP</div>
+            <h1>When every second<br class="desktop-only"> counts, <em>your two hands can save a life.</em></h1>
+          </div>
+          <div class="intro-stamp" aria-hidden="true"><span>HERE TO HELP</span><strong>✳</strong><small>EVERY STEP OF THE WAY</small></div>
+        </section>
+
+        <div class="emergency-banner">
+          <div class="emergency-icon" aria-hidden="true">✳</div>
+          <div><strong>First, call for emergency help.</strong><span>Put your phone on speaker. Follow the dispatcher; this guide supports emergency responders.</span></div>
+          <div class="call-links"><a href="tel:112">Call 112 (India) <span>↗</span></a></div>
+        </div>
+
+        <div class="workspace">
+          <section class="guide-card" aria-labelledby="guide-title">
+            <div class="card-top"><span><span class="tiny-spark">✳</span> REAL-TIME GUIDANCE</span><span id="step-label">START HERE <b>01</b></span></div>
+            <div class="guide-content">
+              <div id="ready-panel">
+                <div class="round-icon">✳</div>
+                <div class="pill">YOU DON'T HAVE TO DO THIS ALONE</div>
+                <h3 id="guide-title">Stay with me<span>.</span></h3>
+                <p class="lead">If someone has collapsed, we'll help you focus on what to do next.</p>
+                <button class="primary-button" id="launch-button">Start emergency guidance <span>↗</span></button>
+                <div class="trigger-hint">Or type <strong>HELP</strong> or <strong>CPR</strong> below</div>
+              </div>
+
+              <div id="assessment-panel" hidden>
+                <div class="pill red-pill">STEP 01 &nbsp; / &nbsp; CHECK & CALL</div>
+                <h3>Stay with me<span>.</span></h3>
+                <p class="lead strong-lead">Put your phone on speaker and call emergency services now if you haven't already.</p>
+                <p class="question">Are they unresponsive and not breathing normally?</p>
+                <div class="action-stack">
+                  <button class="primary-button" id="start-cpr">Yes — start CPR <span>→</span></button>
+                  <button class="secondary-button" id="quick-check">Not sure — quick check <span>→</span></button>
+                </div>
+                <p class="microcopy">Gasping is not normal breathing. Follow the dispatcher.</p>
+              </div>
+
+              <div id="check-panel" hidden>
+                <div class="pill red-pill">QUICK CHECK &nbsp; / &nbsp; NO MORE THAN 10 SECONDS</div>
+                <h3>Check for a response<span>.</span></h3>
+                <p class="lead strong-lead">Tap their shoulders and shout. Look for normal breathing for no more than 10 seconds.</p>
+                <p class="question">Unresponsive and not breathing normally, only gasping, or you're unsure?</p>
+                <div class="action-stack">
+                  <button class="primary-button" id="check-start">Start CPR now <span>→</span></button>
+                  <button class="secondary-button" id="breathing-normal">They are breathing normally <span>→</span></button>
+                </div>
+                <p class="microcopy">Call emergency services now. Follow the dispatcher's instructions.</p>
+              </div>
+
+              <div id="cpr-panel" hidden>
+                <div class="pill red-pill"><span class="pulse-dot"></span> CPR IN PROGRESS</div>
+                <h3>Push hard.<br>Push fast<span>.</span></h3>
+                <p class="lead strong-lead">For an adult, push in the center of the chest to the beat. Let the chest come all the way back up after each push. For a child or infant, follow the dispatcher.</p>
+                <div class="coaching" role="status" aria-live="polite"><span>✳ &nbsp; COACH'S NOTE</span><p id="coach-note">For an adult, push at least 2 inches (5 cm) deep, but not more than 2.4 inches (6 cm).</p></div>
+                <div class="audio-controls"><button id="audio-enable" class="sound-button" hidden>♫ &nbsp; Start sound</button><span id="audio-status" role="status">120 BPM rhythm</span></div>
+                <div class="status-actions"><button id="help-arrived">Help arrived</button><button id="woke-up">Person woke up</button><button id="aed-info">Need AED info</button></div>
+              </div>
+
+              <div id="response-panel" hidden>
+                <div class="pill" id="response-label">NEXT STEP</div>
+                <h3 id="response-title" tabindex="-1"></h3>
+                <p class="lead strong-lead" id="response-text"></p>
+                <p class="question" id="response-extra"></p>
+                <div id="aed-guide" class="aed-guide" hidden>
+                  <h4>Adult AED pad placement</h4>
+                  <p>Example only. Follow the pictures on the AED pads and the dispatcher's instructions.</p>
+                  <svg viewBox="0 0 320 260" role="img" aria-labelledby="aed-image-title aed-image-description">
+                    <title id="aed-image-title">Example adult AED pad placement</title>
+                    <desc id="aed-image-description">A front-facing person with one pad on the upper right chest below the collarbone and one on the lower left side below the armpit.</desc>
+                    <circle cx="160" cy="33" r="22" fill="#edbba2" stroke="#30483f" stroke-width="3"/>
+                    <path d="M142 54v14l-42 14c-22 8-29 22-34 47l-11 71 30 5 9-52 6 91h120l6-91 9 52 30-5-11-71c-5-25-12-39-34-47l-42-14V54" fill="#edbba2" stroke="#30483f" stroke-width="3" stroke-linejoin="round"/>
+                    <path d="M129 75c10 6 20 9 31 9s21-3 31-9" fill="none" stroke="#b37c68" stroke-width="3"/>
+                    <rect x="105" y="91" width="43" height="51" rx="8" fill="#fff" stroke="#bd503e" stroke-width="3" transform="rotate(-12 126 116)"/>
+                    <rect x="178" y="158" width="43" height="51" rx="8" fill="#fff" stroke="#bd503e" stroke-width="3" transform="rotate(12 199 183)"/>
+                    <text x="126" y="123" text-anchor="middle" fill="#a94434" font-size="21" font-weight="bold">1</text>
+                    <text x="199" y="190" text-anchor="middle" fill="#a94434" font-size="21" font-weight="bold">2</text>
+                    <text x="70" y="253" fill="#526c5a" font-size="11" font-weight="bold">PERSON'S RIGHT</text>
+                    <text x="167" y="253" fill="#526c5a" font-size="11" font-weight="bold">PERSON'S LEFT</text>
+                  </svg>
+                  <ol>
+                    <li>Upper right chest, below the collarbone.</li>
+                    <li>Lower left side, below the armpit.</li>
+                  </ol>
+                  <p>For a child or infant, follow the AED pad diagrams and the dispatcher.</p>
+                  <button type="button" class="sound-button" id="aed-voice">♫ &nbsp; Play practice voice guide</button>
+                  <p class="aed-voice-note">For practice before the AED arrives. Do not play over the AED or dispatcher.</p>
+                  <p id="aed-voice-status" class="aed-voice-status" role="status"></p>
+                </div>
+                <div class="action-stack">
+                  <button class="primary-button" id="response-return">Back to CPR <span>→</span></button>
+                  <button class="secondary-button" id="response-end">End guidance <span>→</span></button>
+                </div>
+              </div>
+            </div>
+            <form class="trigger-form" id="trigger-form">
+              <label for="trigger-input" class="sr-only">Type HELP or CPR to start</label>
+              <span class="input-symbol">✳</span><input id="trigger-input" autocomplete="off" placeholder="Type HELP or CPR to start..."><button type="submit" aria-label="Send">↑</button>
+            </form>
+            <p class="input-feedback" id="input-feedback" role="status"></p>
+          </section>
+
+          <section class="visual-card" aria-labelledby="visual-title">
+            <div class="visual-header"><div><span class="section-kicker">A VISUAL GUIDE</span><h3 id="visual-title">Find your rhythm<span>.</span></h3></div><span class="visual-index">02 / 02</span></div>
+            <p class="visual-description">A steady beat. A simple motion. You've got this.</p>
+            <div class="illustration" aria-label="Illustration of hands stacked over the center of the chest, with straight arms">
+              <div class="illustration-label"><span class="status-dot"></span> HAND PLACEMENT</div>
+              <svg viewBox="0 0 480 340" role="img" aria-labelledby="svg-title">
+                <title id="svg-title">Stack hands in the center of the chest, arms straight and elbows locked</title>
+                <ellipse cx="240" cy="298" rx="162" ry="17" fill="#d0d5c6" opacity=".55"/>
+                <path d="M75 283c8-55 27-91 74-105l50-14h82l50 14c47 14 66 50 74 105-83 33-247 33-330 0z" fill="#e2aa91" stroke="#30483f" stroke-width="4" stroke-linejoin="round"/>
+                <path d="M199 164c7 18 19 27 41 27s34-9 41-27l-5-26h-72z" fill="#d3967f" stroke="#30483f" stroke-width="4"/>
+                <path d="M190 103c0-45 19-72 50-72s50 27 50 72c0 41-20 66-50 66s-50-25-50-66z" fill="#edbba2" stroke="#30483f" stroke-width="4"/>
+                <path d="M190 100c-5-38 12-73 50-73s55 35 50 73c-13-5-16-20-19-34-17 13-47 20-80 17z" fill="#394940"/>
+                <path d="M224 118c5 3 10 3 15 0m7 0c5 3 10 3 15 0" fill="none" stroke="#966b5d" stroke-width="3" stroke-linecap="round"/>
+                <g class="hand-motion">
+                  <path d="M135 338l75-108 27 15-49 93M345 338l-75-108-27 15 49 93" fill="#f3c9b4" stroke="#30483f" stroke-width="4" stroke-linejoin="round"/>
+                  <path d="M209 231c4-13 13-25 23-25 5 0 8 3 9 7 3-4 8-5 12-2 5 3 5 7 3 11 5-2 10 0 11 4 2 4 0 8-3 10 4 0 7 3 7 7 0 8-15 17-28 17-13 0-23-8-34-15z" fill="#f3c9b4" stroke="#30483f" stroke-width="4" stroke-linejoin="round"/>
+                  <path d="M235 219l-11 13m26-9l-12 13m19-8l-10 12" fill="none" stroke="#b37c68" stroke-width="3" stroke-linecap="round"/>
+                </g>
+                <path d="M240 179v17m-8-9h16" stroke="#bf4d3e" stroke-width="3" stroke-linecap="round"/>
+                <circle cx="240" cy="233" r="44" fill="none" stroke="#bf4d3e" stroke-width="2" stroke-dasharray="4 6" opacity=".65"/>
+              </svg>
+              <div class="placement-tag"><span>✳</span> CENTER OF CHEST</div>
+            </div>
+            <div class="instructions-grid">
+              <div><span>01</span><p>Stack hands &<br><strong>interlock fingers</strong></p></div>
+              <div><span>02</span><p>Keep arms straight &<br><strong>elbows locked</strong></p></div>
+              <div><span>03</span><p>Push to the beat &<br><strong>let chest rise</strong></p></div>
+            </div>
+            <div class="rhythm-strip"><div class="rhythm-icon">♫</div><div><strong>120 beats per minute</strong><span>Sound starts with CPR</span></div><div class="beat-bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+          </section>
+        </div>
+        <footer><span>✳ &nbsp; PROJECT REVIVE <span class="footer-divider">/</span> GLOBAL SHAPERS COMMUNITY</span><span>BUILT FOR EVERYDAY HEROES &nbsp; ↗</span></footer>
+      </div>
+    </main>
+  </div>
+  </div>
+</body>
+</html>
