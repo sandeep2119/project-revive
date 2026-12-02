@@ -1,10 +1,134 @@
 # Project Revive: CPR Co-Pilot
 
-A lightweight, offline-first demonstration for the Global Shapers Community. It supports, but does not replace, emergency services, dispatcher instructions, CPR training, or clinical judgment. **This prototype is not a certified medical device. Have qualified medical professionals review and validate the guidance before real-world deployment.**
+A lightweight, offline-first demonstration for the Global Shapers Community. It supports, but does not replace, emergency services, dispatcher instructions, CPR training, or clinical judgment.
 
-## Firebase URL - https://clone-52f81.web.app
+> **This prototype is not a certified medical device. Have qualified medical professionals review and validate the guidance before real-world deployment.**
 
-## Run locally
+---
+
+## Live Application
+
+### Firebase Hosting
+
+https://clone-52f81.web.app
+
+### GitHub Repository
+
+https://github.com/sandeep2119/project-revive
+
+---
+
+## Project Overview
+
+Project Revive is an educational CPR guidance and awareness application designed to demonstrate how simple digital tools can support emergency response workflows.
+
+The application provides:
+
+- Emergency guidance flow
+- CPR coaching support
+- AED information and pad placement guidance
+- CPR metronome audio
+- Mobile-responsive interface
+- Offline-first operation
+- No external API dependencies
+- No user data collection
+
+The application is intended solely for education, awareness, and demonstration purposes.
+
+---
+
+## Technology Stack
+
+- HTML5
+- CSS3
+- Vanilla JavaScript
+- Python (utility script for metronome generation)
+- Firebase Hosting
+- Git
+- GitHub
+
+---
+
+## Run Locally
+
+```bash
+python -m http.server 8000 --bind 127.0.0.1
+```
+
+Open:
+
+```text
+http://127.0.0.1:8000
+```
+
+Stop with:
+
+```text
+Ctrl + C
+```
+
+## Firebase Deployment
+
+```powershell
+firebase deploy
+```
+
+Deploy hosting only:
+
+```powershell
+firebase deploy --only hosting
+```
+
+Hosting URL:
+
+```text
+https://clone-52f81.web.app
+```
+
+## GitHub Repository Setup
+
+```powershell
+git init
+git add .
+git commit -m "Initial Project Revive setup"
+git remote add origin https://github.com/sandeep2119/project-revive.git
+git branch -M main
+git push -u origin main
+```
+
+## Daily Development Workflow
+
+```powershell
+git add .
+git commit -m "Describe changes"
+git push
+firebase deploy
+```
+
+## Release Checklist
+
+- Verify CPR workflow
+- Verify AED guidance
+- Verify metronome playback
+- Verify mobile responsiveness
+- Push latest code to GitHub
+- Deploy to Firebase Hosting
+- Verify live website
+
+## Production URLs
+
+GitHub Repository:
+https://github.com/sandeep2119/project-revive
+
+Firebase Hosting:
+https://clone-52f81.web.app
+
+## Disclaimer
+
+Project Revive is an educational and demonstration application intended to support CPR awareness and training initiatives.
+
+It is not a substitute for emergency medical services, dispatcher instructions, AED device guidance, certified CPR training, or professional medical judgment.
+
 
 1. In this folder, run `python -m http.server 8000 --bind 127.0.0.1`, then open `http://127.0.0.1:8000` in a modern browser. Python's standard-library server runs only on your PC; no internet connection, packages, or API key is required. Stop it with Ctrl+C.
 2. Click **Start emergency guidance**, or type `HELP` or `CPR` and press Enter.
