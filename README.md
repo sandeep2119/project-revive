@@ -99,6 +99,7 @@ git push -u origin main
 ## Daily Development Workflow
 
 ```powershell
+git status
 git add .
 git commit -m "Describe changes"
 git push
